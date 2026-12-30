@@ -7,10 +7,12 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
 import com.epmedu.animeal.extensions.testTagAsResourceId
 import com.epmedu.animeal.foundation.input.Flag
 import com.epmedu.animeal.foundation.input.PhoneNumberInput
 import com.epmedu.animeal.foundation.preview.AnimealPreview
+import com.epmedu.animeal.foundation.spacer.HeightSpacer
 import com.epmedu.animeal.profile.domain.model.Region
 import com.epmedu.animeal.profile.domain.model.flagEmoji
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent
@@ -18,6 +20,7 @@ import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.EmailChange
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.EmailFocusCleared
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.NameChanged
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.NameFocusCleared
+import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.NotificationsEnabledChanged
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.PhoneNumberChanged
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.PhoneNumberFocusCleared
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.SurnameChanged
@@ -72,6 +75,12 @@ fun ProfileInputForm(
                 onClearFocus = { onEvent(PhoneNumberFocusCleared) },
                 onCountryClick = onCountryClick
             )
+            NotificationsEnabledCheckbox(
+                value = profile.isNotificationsEnabled,
+                isEnabled = isFormEnabled,
+                onValueChange = { onEvent(NotificationsEnabledChanged(it)) },
+            )
+            HeightSpacer(16.dp)
             AgeConfirmationCheckbox(state, onEvent)
         }
     }

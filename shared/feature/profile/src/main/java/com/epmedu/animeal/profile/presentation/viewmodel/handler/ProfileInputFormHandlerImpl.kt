@@ -13,6 +13,7 @@ import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.EmailChange
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.EmailFocusCleared
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.NameChanged
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.NameFocusCleared
+import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.NotificationsEnabledChanged
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.PhoneNumberChanged
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.PhoneNumberFocusCleared
 import com.epmedu.animeal.profile.presentation.ProfileInputFormEvent.RegionChanged
@@ -36,6 +37,7 @@ class ProfileInputFormHandlerImpl(
             is PhoneNumberChanged -> handlePhoneNumberChangedEvent(event)
             is RegionChanged -> handleRegionChangedEvent(event)
             is AgeConfirmationChanged -> handleAgeConfirmationChangedEvent(event)
+            is NotificationsEnabledChanged -> handleNotificationsEnabledChangedEvent(event)
             is NameFocusCleared -> validateName()
             is SurnameFocusCleared -> validateSurname()
             is EmailFocusCleared -> validateEmail()
@@ -91,6 +93,14 @@ class ProfileInputFormHandlerImpl(
         updateState {
             copy(
                 isAgeConfirmed = event.isConfirmed
+            )
+        }
+    }
+
+    private fun handleNotificationsEnabledChangedEvent(event: NotificationsEnabledChanged) {
+        updateState {
+            copy(
+                profile = profile.copy(isNotificationsEnabled = event.enabled),
             )
         }
     }

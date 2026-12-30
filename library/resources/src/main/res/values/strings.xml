@@ -59,6 +59,7 @@
     <string name="profile_registration_cancel">Do you really want to cancel registration?</string>
     <string name="profile_edit_discard">Do you really want to discard the changes?</string>
     <string name="profile_age_confirmation">You acknowledge that you are at least 15 years old</string>
+    <string name="profile_notifications_enabled">Receive notifications</string>
     <string name="profile_title">Profile</string>
     <string name="profile_subtitle">Please fill out the profile information</string>
     <string name="profile_name_title">Name</string>
