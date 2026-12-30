@@ -14,6 +14,8 @@ data class BasicProfile(
     val phoneNumber: String = DefaultConstants.EMPTY_STRING,
     @SerializedName("email")
     val email: String = DefaultConstants.EMPTY_STRING,
+    @SerializedName("isNotificationsEnabled")
+    val isNotificationsEnabled: Boolean = true
 ) {
     fun isFilled() = name.isNotBlank() && surname.isNotBlank() && email.isNotBlank()
 }

@@ -3,6 +3,7 @@ package com.epmedu.animeal.networkuser.data.mapper
 import com.amplifyframework.auth.AuthUserAttribute
 import com.epmedu.animeal.auth.constants.UserAttributesKey.emailKey
 import com.epmedu.animeal.auth.constants.UserAttributesKey.nameKey
+import com.epmedu.animeal.auth.constants.UserAttributesKey.notificationsEnabled
 import com.epmedu.animeal.auth.constants.UserAttributesKey.phoneNumberKey
 import com.epmedu.animeal.auth.constants.UserAttributesKey.surnameKey
 import com.epmedu.animeal.common.constants.DefaultConstants.EMPTY_STRING
@@ -24,6 +25,7 @@ class AuthUserAttributesToProfileMapper {
             phoneNumberRegion = phoneNumberRegion,
             phoneNumber = phoneNumber,
             email = attributes.find { it.key == emailKey }?.value ?: "",
+            isNotificationsEnabled = attributes.find { it.key == notificationsEnabled }?.value == true.toString(),
         )
     }
 }

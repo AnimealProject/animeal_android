@@ -135,8 +135,20 @@ internal class FinishProfileViewModel @Inject constructor(
                     profile = profile.copy(phoneNumber = profile.phoneNumber),
                 )
             }
-            loadingHandler.showLoading()
-            saveProfile()
+
+            if (
+                state.profileInputFormState.profile.isNotificationsEnabled &&
+                state.notificationsPermissionState != NotificationsPermissionState.Answered
+            ) {
+                viewModelScope.launch {
+                    updateState {
+                        copy(notificationsPermissionState = NotificationsPermissionState.Shown)
+                    }
+                }
+            } else {
+                loadingHandler.showLoading()
+                saveProfile()
+            }
         }
     }
 
@@ -180,5 +192,14 @@ internal class FinishProfileViewModel @Inject constructor(
         viewModelScope.launch {
             updateState { copy(nextDestination = Tabs) }
         }
+    }
+
+    fun onNotificationPermissionResult() {
+        viewModelScope.launch {
+            updateState {
+                copy(notificationsPermissionState = NotificationsPermissionState.Answered)
+            }
+        }
+        handleScreenEvents(Submit)
     }
 }
